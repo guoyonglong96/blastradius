@@ -1,0 +1,31 @@
+Build: {'nodes': 27, 'relationships': 54}
+Incident package: http-client
+  CVE-DEMO-2026-001 severity 9.8: Remote code execution in http-client
+Affected assets: 11
+  [ 49.0] Tool    payment-tool (owner: Platform Team) via payment-tool -> http-client
+  [ 39.2] Tool    repo-tool (owner: Platform Team) via repo-tool -> http-client
+  [ 39.2] Tool    web-fetch-tool (owner: AI Products) via web-fetch-tool -> http-client
+  [ 29.4] Tool    ticket-tool (owner: Security Engineering) via ticket-tool -> http-client
+  [ 24.5] Agent   Refund Agent (owner: AI Products) via Refund Agent -> ticket-tool -> http-client
+  [ 24.5] Service billing-worker (owner: Platform Team) via billing-worker -> payment-tool -> http-client
+  [ 24.5] Service checkout-api (owner: Platform Team) via checkout-api -> payment-tool -> http-client
+  [ 19.6] Agent   Code Review Agent (owner: Platform Team) via Code Review Agent -> web-fetch-tool -> http-client
+  [ 19.6] Agent   Security Triage Agent (owner: Security Engineering) via Security Triage Agent -> ticket-tool -> http-client
+  [ 14.7] Agent   Data Analyst Agent (owner: Data Team) via Data Analyst Agent -> web-fetch-tool -> http-client
+  [ 14.7] Service support-portal (owner: AI Products) via support-portal -> ticket-tool -> http-client
+Owners to page:
+  AI Products <ai-products@example.com>: web-fetch-tool, Refund Agent, support-portal
+  Data Team <data@example.com>: Data Analyst Agent
+  Platform Team <platform@example.com>: payment-tool, repo-tool, billing-worker, checkout-api, Code Review Agent
+  Security Engineering <security@example.com>: ticket-tool, Security Triage Agent
+
+Choke points:
+  http-client 2.4.1: 7 agents/services exposed
+  json-parser 1.9.0: 7 agents/services exposed
+  crypto-utils 4.0.2: 7 agents/services exposed
+  auth-lib 3.2.0: 3 agents/services exposed
+  prompt-template 1.1.3: 3 agents/services exposed
+  csv-reader 2.0.0: 2 agents/services exposed
+  vector-store 0.8.7: 2 agents/services exposed
+
+Report: /home/hatch/workspace/goals/make-fun-bounty-hunts/hidden_files/neo4j-relate-20261210/repo/report.html
